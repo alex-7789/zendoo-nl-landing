@@ -128,8 +128,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   .hero-media{position:relative;padding:8px 0 24px}
   .hero-after{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1/1.04}
   .hero-after img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.02)}
-  .hero-before{position:absolute;top:-6px;left:-16px;width:43%;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff;background:#fff;transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s;cursor:pointer;z-index:3}
-  .hero-before:hover{transform:translateY(-10px) rotate(-1.5deg);box-shadow:0 22px 50px rgba(28,52,92,.22)}
+  .hero-before{position:absolute;top:-6px;left:-16px;width:43%;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff;background:#fff;z-index:3}
   .hero-before img{width:100%;display:block;aspect-ratio:4/3.4;object-fit:cover;filter:grayscale(.25) contrast(1.02)}
   .hero-before .lbl{position:absolute;bottom:0;left:0;right:0;background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:800;letter-spacing:.1em;padding:8px}
   .care-card{position:absolute;left:-22px;top:44%;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:20px 22px;max-width:280px}
@@ -328,6 +327,14 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   /* hide header "Gratis offerte" button on mobile */
   @media(max-width:720px){.nav-cta .btn{display:none}}
 
+  /* Sticky mobile CTA bar */
+  .sticky-cta{display:none}
+  @media(max-width:720px){
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;box-shadow:0 -6px 20px rgba(28,52,92,.15);padding:12px 18px;transition:transform .25s ease}
+    .sticky-cta.hide{transform:translateY(100%)}
+    .sticky-cta a{display:block;width:100%;text-align:center;background:var(--gold);color:#fff;font-weight:800;padding:14px 18px;border-radius:12px;text-decoration:none}
+  }
+
   /* Footer */
   footer{background:var(--navy);color:#cdd8ea;padding:48px 0 30px}
   .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
@@ -432,7 +439,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   <div class="wrap nav">
     <a href="#top" class="logo"><img src="images/535bc2ddcc92c06a02540832716498d0.webp" alt="Zend-O"></a>
     <div class="nav-cta">
-      <a href="tel:+32499824885" class="phone-link">+32 499 82 48 85</a>
+      <a href="tel:+32468226800" class="phone-link">+32 468 22 68 00</a>
       <a href="#aanvraagform" class="btn btn-dark">Gratis offerte →</a>
     </div>
   </div>
@@ -483,10 +490,10 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 <!-- ============ TRUST BAR ============ -->
 <div class="trustbar">
   <div class="wrap">
-    <span>★ 20 jaar ervaring &amp; vakmanschap</span>
-    <span>✓ Erkend installateur</span>
-    <span>✓ Belgische kwaliteit</span>
-    <span>✓ Plaatsing in heel Vlaanderen &amp; Brussel</span>
+    <span>★ 5.000+ tevreden klanten</span>
+    <span>✓ Plaatsing in 1 dag</span>
+    <span>✓ 10 jaar garantie</span>
+    <span>✓ Heel Vlaanderen &amp; Brussel</span>
   </div>
 </div>
 
@@ -538,7 +545,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 </section>
 
 <!-- ============ PREMIE (Flemish equivalent of AVIQ) — HIDDEN until client confirms premie details. Remove style="display:none" to re-enable. ============ -->
-<section class="premie" id="premies" style="display:none">
+<section class="premie" id="premies">
   <div class="wrap premie-grid">
     <div>
       <span class="gpill"><span class="gck">✓</span> Premies &amp; tegemoetkomingen — wij regelen uw dossier</span>
@@ -801,10 +808,10 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <div class="ok">✓</div>
         <h3>Bedankt!</h3>
         <p>Uw aanvraag is goed ontvangen. Ons team belt u binnen 24u terug om uw gratis bezoek aan huis in te plannen.</p>
-        <p style="margin-top:16px;font-weight:700;color:var(--navy)">Liever nu meteen contact? <a href="tel:+32499824885" style="color:var(--teal);text-decoration:underline">Bel +32 499 82 48 85</a></p>
+        <p style="margin-top:16px;font-weight:700;color:var(--navy)">Liever nu meteen contact? <a href="tel:+32468226800" style="color:var(--teal);text-decoration:underline">Bel +32 468 22 68 00</a></p>
       </div>
     </div>
-    <p class="form-alt">Liever direct contact? <a href="tel:+32499824885">Bel +32 499 82 48 85</a> of <a href="https://wa.me/32499824885" target="_blank" rel="noopener">stuur een WhatsApp</a>.</p>
+    <p class="form-alt">Liever direct contact? <a href="tel:+32468226800">Bel +32 468 22 68 00</a> of <a href="https://wa.me/32468226800" target="_blank" rel="noopener">stuur een WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -816,7 +823,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <a href="#top" class="logo txt">ZEND'O</a>
         <p class="addr" style="margin-top:12px">
           Avenue Vésale 9, 1300 Waver, België<br>
-          +32 499 82 48 85 · ma–vrij 8u–18u
+          +32 468 22 68 00 · ma–vrij 8u–18u
         </p>
       </div>
       <div class="foot-links">
@@ -834,7 +841,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 </footer>
 
 <!-- ============ WHATSAPP FLOAT ============ -->
-<a class="wa-float" href="https://wa.me/32499824885?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20offerte%20voor%20een%20veilige%20inloopdouche." target="_blank" rel="noopener" aria-label="Contacteer ons via WhatsApp">
+<a class="wa-float" href="https://wa.me/32468226800?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20offerte%20voor%20een%20veilige%20inloopdouche." target="_blank" rel="noopener" aria-label="Contacteer ons via WhatsApp">
   <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.5 31.5l7.8-2c2.3 1.3 4.9 1.9 7.7 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.6 1.2 1.2-4.5-.3-.5C3.4 20.9 2.7 18.5 2.7 16 2.7 8.6 8.6 2.7 16 2.7 23.4 2.7 29.3 8.6 29.3 16S23.4 28.8 16 28.8zm7.4-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.3 1.4 3.6.2.2 2.4 3.7 5.9 5.1 2.1.9 2.9.9 3.9.8.6-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg>
 </a>
 
@@ -972,6 +979,24 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
       success.scrollIntoView({behavior:'smooth',block:'center'});
     });
     render();
+  })();
+</script>
+
+<!-- ============ STICKY MOBILE CTA BAR ============ -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#aanvraagform">Gratis offerte aanvragen →</a>
+</div>
+<script>
+  (function(){
+    var bar=document.getElementById('stickyCta');
+    var offerte=document.getElementById('offerte');
+    if(!bar||!offerte)return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        bar.classList.toggle('hide',entry.isIntersecting);
+      });
+    },{threshold:0});
+    io.observe(offerte);
   })();
 </script>
 </body>
