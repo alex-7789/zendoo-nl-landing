@@ -104,18 +104,23 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   .gck{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--green-light);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
 
   /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
   .logo img{height:34px;width:auto;display:block}
   .logo.txt{display:flex;align-items:center;gap:3px;font-weight:300;font-size:26px;letter-spacing:.04em;color:var(--navy)}
-  .nav-cta{display:flex;align-items:center;gap:18px}
-  .phone-link{color:var(--navy);font-weight:800;text-decoration:underline;text-underline-offset:3px;font-size:17px}
+  .nav-icons{display:flex;align-items:center;gap:10px}
+  .header-icon-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 42px;transition:transform .15s}
+  .header-icon-btn:hover{transform:translateY(-2px)}
+  .header-icon-btn svg{width:19px;height:19px}
+  .header-icon-btn.phone{background:var(--navy)}
+  .header-icon-btn.whatsapp{background:#25D366}
   .nav .btn{padding:13px 22px;font-size:16px}
 
   /* Hero */
   .hero{background:linear-gradient(180deg,#fbfdff 0%,#eef3fb 100%);padding:54px 0 64px;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(34px,4.7vw,56px);font-weight:700;letter-spacing:-.025em;margin-bottom:30px;max-width:620px}
+  .hero h1{font-size:clamp(34px,4.7vw,56px);font-weight:700;letter-spacing:-.025em;margin-bottom:30px;max-width:620px;text-align:left;color:var(--navy)}
+  .hero-rating{font-size:15px;white-space:nowrap}
   .ticks{list-style:none;display:flex;flex-direction:column;gap:15px;margin:0 0 30px}
   .ticks li{display:flex;align-items:center;gap:14px;font-weight:500;font-size:18.5px;color:var(--ink)}
   .ticks li .ck{flex:0 0 22px;color:var(--teal);font-weight:700;font-size:20px;line-height:1}
@@ -145,9 +150,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   section{padding:74px 0}
   .soft{background:var(--soft)}
 
-  /* ===== Realisaties (interactive before/after) ===== */
-  .realis-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
-  .reveal-wrap{position:relative}
+  /* ===== Before/after reveal slider ===== */
   .reveal{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1/1.02;cursor:ew-resize;touch-action:none;user-select:none}
   .reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none;backface-visibility:hidden}
   .reveal-top{position:absolute;inset:0;clip-path:inset(0 50% 0 0);will-change:clip-path}
@@ -159,13 +162,6 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   .reveal-nav button{width:34px;height:34px;border-radius:50%;border:none;background:var(--navy);color:#fff;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
   .reveal-nav button:hover{background:var(--navy-2)}
   .reveal-nav span{font-weight:800;font-size:13.5px;color:var(--navy);min-width:34px;text-align:center}
-  .proj-card{position:absolute;left:26px;bottom:-30px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;max-width:300px}
-  .proj-card h4{font-size:18px;color:var(--navy);margin-bottom:12px}
-  .proj-card ul{list-style:none;display:grid;gap:10px}
-  .proj-card li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
-  .rstats{display:flex;gap:50px;margin:28px 0 30px}
-  .rnum{display:block;font-size:54px;font-weight:900;color:var(--navy);line-height:1}
-  .rlbl{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
 
   /* ===== Ghost stat line ===== */
   .statline{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
@@ -319,20 +315,21 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   .faq details[open] summary::after{transform:rotate(45deg)}
   .faq .ans{padding:0 22px 20px;color:var(--muted);font-size:15.5px;line-height:1.65}
 
-  /* WhatsApp float */
-  .wa-float{position:fixed;right:18px;bottom:18px;z-index:78;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:transform .15s}
-  .wa-float:hover{transform:scale(1.07)}
-  .wa-float svg{width:33px;height:33px}
-  @media(max-width:720px){.wa-float{bottom:16px;right:14px;width:52px;height:52px}.wa-float svg{width:29px;height:29px}}
-  /* hide header "Gratis offerte" button on mobile */
-  @media(max-width:720px){.nav-cta .btn{display:none}}
-
-  /* Sticky mobile CTA bar */
+  /* Sticky mobile CTA pill */
   .sticky-cta{display:none}
   @media(max-width:720px){
-    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;box-shadow:0 -6px 20px rgba(28,52,92,.15);padding:12px 18px;transition:transform .25s ease}
-    .sticky-cta.hide{transform:translateY(100%)}
-    .sticky-cta a{display:block;width:100%;text-align:center;background:var(--gold);color:#fff;font-weight:800;padding:14px 18px;border-radius:12px;text-decoration:none}
+    .sticky-cta{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:18px;z-index:90;pointer-events:none;transition:transform .25s ease}
+    .sticky-cta.hide{transform:translateY(140%)}
+    .sticky-cta a{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;font-weight:800;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(28,52,92,.3)}
+
+    /* Mobile header */
+    header{padding:10px 0}
+    .wrap.nav{padding-top:10px;padding-bottom:10px;min-height:auto;align-items:center}
+    .nav-icons{gap:10px}
+    .header-icon-btn{width:46px;height:46px;flex:0 0 46px;background:#e9eff8;color:var(--navy)}
+    .header-icon-btn svg{width:22px;height:22px}
+    .header-icon-btn.phone{background:#e9eff8;color:var(--navy)}
+    .header-icon-btn.whatsapp{background:#25D366;color:#fff}
   }
 
   /* Footer */
@@ -361,12 +358,10 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
     .tcard{position:static;transform:none;width:auto;max-width:none;margin-top:18px}
   }
   @media(max-width:920px){
-    .hero-grid,.realis-grid,.premie-grid,.proc3-grid,.proof-grid{grid-template-columns:1fr}
+    .hero-grid,.premie-grid,.proc3-grid,.proof-grid{grid-template-columns:1fr}
     .statline,.sol-grid,.proc4{grid-template-columns:1fr 1fr}
-    .nav-cta .phone-link{display:none}
     .hero-media{order:-1}
     .p4:not(:last-child)::after{display:none}
-    .proj-card{position:static;max-width:none;margin-top:18px}
     .reveal{aspect-ratio:4/3}
     .tcard{position:static;transform:none;width:auto;max-width:none;margin-top:18px}
     .p3card:nth-child(2){margin-left:0}
@@ -378,28 +373,29 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
     section{padding:48px 0}
     h2{font-size:clamp(25px,6.6vw,30px)}
     .lead{font-size:17px}
-    .statline,.sol-grid,.proc4,.form-grid,.ticks,.rstats{grid-template-columns:1fr}
+    .subsidie-grid{grid-template-columns:1fr !important}
+    .statline,.sol-grid,.proc4,.form-grid,.ticks{grid-template-columns:1fr}
 
-    /* hero — offer + 3 bullets + CTA above the fold, image below */
+    /* hero — eyebrow → h1 → image → bullets → CTA */
     .hero{padding:16px 0 34px}
     .hero-grid{gap:16px}
-    .hero-media{order:1;margin-top:6px}
-    .hero h1{font-size:28px;line-height:1.2;margin-bottom:18px;max-width:none}
-    .eyebrow{font-size:12.5px;padding:7px 14px;margin-bottom:14px}
-    .ticks{gap:11px;margin-bottom:22px}
+    .hero-copy{display:contents}
+    .hero-grid .eyebrow{order:1}
+    .hero h1{order:2;text-align:center;color:var(--navy);font-size:clamp(26px,7vw,32px);font-weight:800;line-height:1.2;margin-bottom:18px;max-width:none}
+    .hero-rating{order:3;font-size:11px}
+    .hero-media{order:4;margin-top:6px}
+    .ticks{order:5;gap:11px;margin-bottom:22px}
+    .hero-actions{order:6;flex-direction:column;align-items:stretch;gap:12px}
+    .eyebrow{display:block;text-align:center;width:fit-content;margin-left:auto;margin-right:auto;font-size:12.5px;padding:7px 14px;margin-bottom:14px}
     .ticks li{font-size:16.5px}
-    .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
     .hero-actions .btn{width:100%;font-size:18px;padding:17px}
-    .cred-badge{justify-content:center}
+    .cred-badge{display:none}
     .hero-after{aspect-ratio:4/3.2}
     .hero-before{width:44%}
     .care-card{position:static;max-width:none;margin-top:16px}
 
-    /* realisaties */
+    /* reveal slider */
     .reveal{aspect-ratio:4/3.2}
-    .proj-card{position:static;max-width:none;margin-top:16px}
-    .proj-card h4{font-size:17px}
-    .rstats{gap:26px;margin:22px 0 26px}
 
     /* ghost stats */
     .statline{gap:20px}
@@ -430,6 +426,9 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
     /* standalone CTAs full width */
     .btn-block,.center>.btn,.center .btn-primary{width:100%}
   }
+  @media(max-width:340px){
+    .hero-rating{white-space:normal}
+  }
 </style>
 </head>
 <body>
@@ -438,9 +437,16 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 <header>
   <div class="wrap nav">
     <a href="#top" class="logo"><img src="images/535bc2ddcc92c06a02540832716498d0.webp" alt="Zend-O"></a>
-    <div class="nav-cta">
-      <a href="tel:+32468226800" class="phone-link">+32 468 22 68 00</a>
-      <a href="#aanvraagform" class="btn btn-dark">Gratis offerte →</a>
+    <div class="nav-icons">
+      <a href="tel:+32468408966" class="header-icon-btn phone" aria-label="Bel ons">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      </a>
+      <a href="https://wa.me/32468408966" target="_blank" rel="noopener" class="header-icon-btn whatsapp" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.118 1.522 5.855L.057 23.855a.5.5 0 0 0 .609.609l6.054-1.464A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.51-5.18-1.399l-.371-.22-3.843.929.946-3.757-.242-.386A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+      </a>
     </div>
   </div>
 </header>
@@ -450,9 +456,10 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Douche op maat in België – Snelle plaatsing bij u thuis</span>
-      <h1>Nul valrisico. Vervang uw bad door een veilige inloopdouche in 1 dag</h1>
+    <div class="hero-copy">
+      <span class="eyebrow">Plaatsing in 1 dag · Vlaanderen &amp; Brussel</span>
+      <h1>Vervang uw bad door een veilige douche in 1 dag</h1>
+      <p class="hero-rating" style="font-weight:700;color:#2f9e6f;margin-bottom:16px;">✓ Mogelijk tot 30% terugbetaald via Vlaamse subsidies</p>
       <ul class="ticks">
         <li><span class="ck">✓</span> Antislipvloer</li>
         <li><span class="ck">✓</span> Drempelloze toegang</li>
@@ -461,7 +468,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <li><span class="ck">✓</span> Gratis offerte aan huis</li>
       </ul>
       <div class="hero-actions">
-        <a href="#aanvraagform" class="btn btn-primary">Mijn gratis offerte aanvragen</a>
+        <a href="#aanvraagform" class="btn btn-primary">Bereken mijn prijs →</a>
         <div class="cred-badge">
           <span class="shield">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -487,6 +494,44 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ============ VLAAMSE SUBSIDIES ============ -->
+<section id="realisaties" style="background:#f5f8fc;padding:64px 0">
+  <div class="wrap">
+    <div class="subsidie-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+      <div>
+        <span class="eyebrow">Vlaamse subsidies</span>
+        <h2 style="margin-bottom:16px">De Vlaamse overheid kan een deel van uw badkamerrenovatie financieren.</h2>
+        <p style="color:#697587;margin-bottom:24px">Wij begeleiden u bij de aanvraag.</p>
+        <div style="background:#fff;border-radius:16px;padding:24px 28px;border-left:4px solid #34588c;margin-bottom:28px">
+          <p style="font-size:12px;font-weight:800;color:#697587;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">ONZE INSTALLATIE</p>
+          <ul style="list-style:none;display:grid;gap:12px">
+            <li style="display:flex;align-items:center;gap:12px;font-size:16px;color:#26303f"><span style="color:#2f9e6f;font-weight:800">✓</span> Prijzen vanaf €5.990 incl. plaatsing</li>
+            <li style="display:flex;align-items:center;gap:12px;font-size:16px;color:#26303f"><span style="color:#2f9e6f;font-weight:800">✓</span> Demontage van uw bad inbegrepen</li>
+            <li style="display:flex;align-items:center;gap:12px;font-size:16px;color:#26303f"><span style="color:#2f9e6f;font-weight:800">✓</span> Volledige installatie op 1 dag</li>
+            <li style="display:flex;align-items:center;gap:12px;font-size:16px;color:#26303f"><span style="color:#2f9e6f;font-weight:800">✓</span> Geen grote werken of sloopwerk</li>
+          </ul>
+        </div>
+        <a href="#aanvraagform" class="btn btn-primary">Bereken mijn prijs →</a>
+      </div>
+      <div style="position:relative">
+        <div class="reveal">
+          <img class="reveal-base" draggable="false" src="images/b9732dd2ccf902183cc38a7e059590b2.jpg" alt="Na: veilige inloopdouche">
+          <div class="reveal-top"><img draggable="false" src="images/5743bcced97a7a99cf38e585169f011c.jpg" alt="Voor: oud bad"></div>
+          <span class="reveal-lbl l">VOOR</span>
+          <span class="reveal-lbl r">NA</span>
+          <div class="reveal-line"><span class="reveal-knob">‹ ›</span></div>
+          <div class="reveal-nav">
+            <button id="baPrev" type="button" aria-label="Vorig project">‹</button>
+            <span id="baCount">1 / 3</span>
+            <button id="baNext" type="button" aria-label="Volgend project">›</button>
+          </div>
+        </div>
+        <div style="position:absolute;top:56px;right:18px;background:#2f9e6f;color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:11px">✓ Goedgekeurd subsidie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TRUST BAR ============ -->
 <div class="trustbar">
   <div class="wrap">
@@ -496,44 +541,6 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
     <span>✓ Heel Vlaanderen &amp; Brussel</span>
   </div>
 </div>
-
-<!-- ============ REALISATIES (interactive slider) ============ -->
-<section id="realisaties">
-  <div class="wrap realis-grid">
-    <div class="reveal-wrap">
-      <div class="reveal">
-        <img class="reveal-base" draggable="false" src="images/b9732dd2ccf902183cc38a7e059590b2.jpg" alt="Na: veilige inloopdouche">
-        <div class="reveal-top"><img draggable="false" src="images/5743bcced97a7a99cf38e585169f011c.jpg" alt="Voor: oud bad"></div>
-        <span class="reveal-lbl l">VOOR</span>
-        <span class="reveal-lbl r">NA</span>
-        <div class="reveal-line"><span class="reveal-knob">‹ ›</span></div>
-        <div class="reveal-nav">
-          <button id="baPrev" type="button" aria-label="Vorig project">‹</button>
-          <span id="baCount">1 / 3</span>
-          <button id="baNext" type="button" aria-label="Volgend project">›</button>
-        </div>
-      </div>
-      <div class="proj-card">
-        <h4>Projectdetails</h4>
-        <ul>
-          <li><span class="gck">✓</span> Bad vervangen in 24u</li>
-          <li><span class="gck">✓</span> Drempelloze toegang</li>
-          <li><span class="gck">✓</span> Antislipbekleding</li>
-        </ul>
-      </div>
-    </div>
-    <div>
-      <span class="eyebrow">Realisaties</span>
-      <h2>Uw bad in 1 dag omgebouwd tot een veilige seniorendouche.</h2>
-      <p class="lead" style="margin-top:16px">Ontdek onze realisaties in Vlaanderen en Brussel. Elk project is uniek — we passen elke installatie aan uw ruimte en uw behoeften aan. <strong>Sleep de schuifknop</strong> om het verschil te zien.</p>
-      <div class="rstats">
-        <div><span class="rnum">0</span><span class="rlbl">Zware werken</span></div>
-        <div><span class="rnum">1</span><span class="rlbl">Dag plaatsing</span></div>
-      </div>
-      <a href="#aanvraagform" class="btn btn-peri">Vraag mijn gratis offerte aan</a>
-    </div>
-  </div>
-</section>
 
 <!-- ============ GHOST STAT LINE ============ -->
 <section class="soft">
@@ -545,7 +552,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 </section>
 
 <!-- ============ PREMIE (Flemish equivalent of AVIQ) — HIDDEN until client confirms premie details. Remove style="display:none" to re-enable. ============ -->
-<section class="premie" id="premies">
+<section class="premie" id="premies" style="display:none">
   <div class="wrap premie-grid">
     <div>
       <span class="gpill"><span class="gck">✓</span> Premies &amp; tegemoetkomingen — wij regelen uw dossier</span>
@@ -620,7 +627,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <div class="p4"><div class="n">3</div><h3>Snelle plaatsing</h3><p>Plaatsing in 1 dag, zonder zware werken, door een lokaal en opgeleid team.</p></div>
         <div class="p4"><div class="n">4</div><h3>Oplevering &amp; garantie</h3><p>Nette oplevering van uw nieuwe inloopdouche, met 10 jaar garantie.</p></div>
       </div>
-      <div style="text-align:center;margin-top:46px"><a href="#aanvraagform" class="btn btn-primary">Mijn gratis offerte aanvragen</a></div>
+      <div style="text-align:center;margin-top:46px"><a href="#aanvraagform" class="btn btn-primary">Bereken mijn prijs →</a></div>
     </div>
   </div>
 </section>
@@ -669,7 +676,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
       <h2>Al meer dan <span class="hl">5.000 Belgische gezinnen</span> veiliger gemaakt</h2>
       <p class="lead">Vermijd dure fouten bij de renovatie van uw badkamer. Wij maken van uw ruimte een veilige plek in minder dan 24u, met 10 jaar garantie.</p>
       <div class="proof-actions">
-        <a href="#aanvraagform" class="btn btn-dark">Gratis offerte aanvragen</a>
+        <a href="#aanvraagform" class="btn btn-dark">Bereken mijn prijs →</a>
         <a href="#realisaties" class="btn btn-ghost"><span class="play">▶</span> Onze realisaties bekijken</a>
       </div>
       <div class="reviewcard">
@@ -732,7 +739,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <div class="ans">We plaatsen in heel Vlaanderen en Brussel. Geef uw postcode door en we laten weten of we bij u in de buurt zijn.</div>
       </details>
     </div>
-    <div style="text-align:center;margin-top:34px"><a href="#aanvraagform" class="btn btn-primary">Mijn gratis offerte aanvragen</a></div>
+    <div style="text-align:center;margin-top:34px"><a href="#aanvraagform" class="btn btn-primary">Bereken mijn prijs →</a></div>
   </div>
 </section>
 
@@ -793,12 +800,8 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
               <span class="err">Vul een geldig telefoonnummer in.</span>
             </div>
           </div>
-          <label class="consent">
-            <input type="checkbox" id="consent" required>
-            <span>Ik ga akkoord dat Zend-O contact met mij opneemt en heb het <a href="#" style="color:var(--teal);text-decoration:underline">privacybeleid</a> gelezen. <span class="req">*</span></span>
-          </label>
-          <span class="err" id="consentErr">Bevestig dat u akkoord gaat.</span>
-          <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px">Mijn gratis offerte aanvragen →</button>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px">Bereken mijn prijs →</button>
+          <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:10px">Door op de knop te klikken gaat u akkoord met ons <a href="#" style="color:var(--teal)">privacybeleid</a>.</p>
           <div class="fnav-back"><button type="button" class="fback">← Terug</button></div>
         </div>
         <input type="hidden" id="vervangen" name="vervangen">
@@ -808,10 +811,10 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <div class="ok">✓</div>
         <h3>Bedankt!</h3>
         <p>Uw aanvraag is goed ontvangen. Ons team belt u binnen 24u terug om uw gratis bezoek aan huis in te plannen.</p>
-        <p style="margin-top:16px;font-weight:700;color:var(--navy)">Liever nu meteen contact? <a href="tel:+32468226800" style="color:var(--teal);text-decoration:underline">Bel +32 468 22 68 00</a></p>
+        <p style="margin-top:16px;font-weight:700;color:var(--navy)">Liever nu meteen contact? <a href="tel:+32468408966" style="color:var(--teal);text-decoration:underline">Bel +32 468 40 89 66</a></p>
       </div>
     </div>
-    <p class="form-alt">Liever direct contact? <a href="tel:+32468226800">Bel +32 468 22 68 00</a> of <a href="https://wa.me/32468226800" target="_blank" rel="noopener">stuur een WhatsApp</a>.</p>
+    <p class="form-alt">Liever direct contact? <a href="tel:+32468408966">Bel +32 468 40 89 66</a> of <a href="https://wa.me/32468408966" target="_blank" rel="noopener">stuur een WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -823,7 +826,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         <a href="#top" class="logo txt">ZEND'O</a>
         <p class="addr" style="margin-top:12px">
           Avenue Vésale 9, 1300 Waver, België<br>
-          +32 468 22 68 00 · ma–vrij 8u–18u
+          +32 468 40 89 66 · ma–vrij 8u–18u
         </p>
       </div>
       <div class="foot-links">
@@ -840,10 +843,6 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
   </div>
 </footer>
 
-<!-- ============ WHATSAPP FLOAT ============ -->
-<a class="wa-float" href="https://wa.me/32468226800?text=Hallo%2C%20ik%20wil%20graag%20een%20gratis%20offerte%20voor%20een%20veilige%20inloopdouche." target="_blank" rel="noopener" aria-label="Contacteer ons via WhatsApp">
-  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.5 31.5l7.8-2c2.3 1.3 4.9 1.9 7.7 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.6 1.2 1.2-4.5-.3-.5C3.4 20.9 2.7 18.5 2.7 16 2.7 8.6 8.6 2.7 16 2.7 23.4 2.7 29.3 8.6 29.3 16S23.4 28.8 16 28.8zm7.4-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.3 1.4 3.6.2.2 2.4 3.7 5.9 5.1 2.1.9 2.9.9 3.9.8.6-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg>
-</a>
 
 
 <script>
@@ -956,8 +955,6 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
         if(id==='phone')bad=f.value.replace(/[^0-9]/g,'').length<8;
         showErr(f,bad); if(bad)ok=false;
       });
-      var c=document.getElementById('consent'), cErr=document.getElementById('consentErr');
-      if(!c.checked){cErr.style.display='block';ok=false;}else{cErr.style.display='none';}
       if(!ok)return;
       // send lead to Google Sheet (Apps Script Web App)
       try{
@@ -984,7 +981,7 @@ src="https://www.facebook.com/tr?id=27151445694518228&ev=PageView&noscript=1"
 
 <!-- ============ STICKY MOBILE CTA BAR ============ -->
 <div class="sticky-cta" id="stickyCta">
-  <a href="#aanvraagform">Gratis offerte aanvragen →</a>
+  <a href="#aanvraagform">Bereken mijn prijs →</a>
 </div>
 <script>
   (function(){
